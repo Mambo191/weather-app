@@ -66,7 +66,46 @@ body {
     gap: 0.5rem;
 }
 
+.weather h1 {
+    font-size: 80px;
+    font-weight: 500;
+}
+
+.weather h2 {
+    font-size: 45px;
+    font-weight: 400;
+    margin-top: -10px;
+}
+
 .weather-icon {
-    width: 50%;
+    width: 170px;
+    margin-top: 30px;
     border-radius: 10%;
+}
+
+.details {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    margin-top: 20px;
+}
+
+.col img {
+    width: 40px;
+    margin-right: 10px;
+
+}
+
+.col {
+    display: flex;
+    align-items: center;
+    text-align: left;
+
+}
+
+.humidity, .wind {
+    font-size: 28px;
+    margin-top: -6px;
 }
