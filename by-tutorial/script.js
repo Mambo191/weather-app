@@ -9,7 +9,10 @@ const weatherIcon = document.querySelector(".weather-icon");
 async function checkWeather() {
     try {
         const response = await fetch(`${apiUrl}&q=${encodeURIComponent(cityName)}`);
-        if (!response.ok) {throw Error(`HTTP error! Status: ${response.status}`)};
+        if (!response.ok) {
+            document.querySelector(".error").textContent = "Invalid Name";
+            throw Error(`HTTP error! Status: ${response.status}`)
+        };
         let data = await response.json();
         
         document.querySelector(".city").textContent = data.name;
