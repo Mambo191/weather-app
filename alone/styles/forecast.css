@@ -1,0 +1,176 @@
+.forecast-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(200px, 0.8fr);
+    gap: 18px;
+    margin-top: 34px;
+}
+
+.forecast-heading {
+    grid-column: 1 / -1;
+    align-items: flex-end;
+    margin-bottom: -2px;
+}
+
+.forecast-heading h2,
+.daily-heading h2 {
+    margin: 0;
+    font-size: 19px;
+    letter-spacing: -0.5px;
+}
+
+.forecast-controls {
+    gap: 7px;
+}
+
+.control-button {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--control-bg);
+    color: #748198;
+    cursor: pointer;
+}
+
+.control-button.selected {
+    background: var(--control-selected-bg);
+    color: var(--control-selected-ink);
+}
+
+.temperature-forecast {
+    position: relative;
+    min-width: 0;
+    min-height: 210px;
+    padding-top: 14px;
+}
+
+.forecast-line {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    height: 112px;
+    overflow: visible;
+}
+
+.forecast-fill {
+    fill: var(--chart-fill);
+}
+
+.forecast-stroke {
+    fill: none;
+    stroke: var(--orange);
+    stroke-linecap: round;
+    stroke-width: 3;
+}
+
+.forecast-line circle {
+    fill: var(--chart-point);
+    stroke: var(--white);
+    stroke-width: 3;
+}
+
+.forecast-periods {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    min-height: 113px;
+}
+
+.forecast-periods > div {
+    display: grid;
+    justify-items: center;
+    align-content: end;
+    gap: 7px;
+    padding-bottom: 2px;
+    border-right: 1px solid var(--outline-soft);
+}
+
+.forecast-periods > div:last-child {
+    border: 0;
+}
+
+.forecast-weather {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    margin-bottom: 6px;
+    place-items: center;
+    border: 1px solid #edf0f3;
+    border-radius: 50%;
+    background: var(--surface-card);
+    color: #82b8d5;
+    font-size: 17px;
+}
+
+.forecast-weather.sunny {
+    background: var(--navy);
+    color: #ffb13b;
+}
+
+.forecast-periods strong {
+    font-size: 12px;
+}
+
+.forecast-periods > div > span:last-child {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.tomorrow-card {
+    position: relative;
+    display: flex;
+    min-height: 210px;
+    overflow: hidden;
+    align-items: flex-start;
+    padding: 20px 16px;
+    border-radius: 18px;
+    background: var(--tomorrow-bg);
+}
+
+.tomorrow-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 65%;
+}
+
+.tomorrow-card .eyebrow {
+    color: var(--tomorrow-muted);
+}
+
+.tomorrow-card h2 {
+    margin: 0 0 15px;
+    color: var(--tomorrow-ink);
+    font-size: 17px;
+    line-height: 1.25;
+}
+
+.tomorrow-temp {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.tomorrow-temp span {
+    font-size: 11px;
+}
+
+.tomorrow-condition {
+    margin: 4px 0 0;
+    color: var(--tomorrow-muted);
+    font-size: 10px;
+}
+
+.tomorrow-card img {
+    position: absolute;
+    right: -20px;
+    bottom: -34px;
+    width: 62%;
+    height: 75%;
+    object-fit: contain;
+    object-position: bottom right;
+}
+

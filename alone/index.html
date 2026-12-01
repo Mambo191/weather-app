@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f8fb">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="styles/shared.css">
+    <script src="theme.js" defer></script>
+</head>
+<body>
+    <div class="dashboard">
+        <main class="main-content">
+            <header class="topbar">
+                <a class="profile" href="#" aria-label="Weather dashboard home">
+                    <img src="images/profile.svg" alt="">
+                    <span class="greeting">Hello,<strong>MTavagwisa</strong></span>
+                </a>
+                <div class="topbar-actions">
+                    <label class="search-bar">
+                        <span class="visually-hidden">Search locations</span>
+                        <input type="search" placeholder="Search anything">
+                        <img src="images/search.png" alt="">
+                    </label>
+                    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                        <span aria-hidden="true">☾</span>
+                    </button>
+                    <button class="notification" type="button" aria-label="Notifications">
+                        <img src="images/notification.png" alt="">
+                    </button>
+                </div>
+            </header>
+
+            <section class="overview" aria-labelledby="overview-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">MONDAY, NOVEMBER 10</p>
+                        <h1 id="overview-title">Today's overview</h1>
+                    </div>
+                    <span class="location-tag"><span aria-hidden="true">⌖</span> Harare, Zimbabwe</span>
+                </div>
+
+                <div class="overview-cards">
+                    <article class="weather-card current-card">
+                        <div class="card-topline">
+                            <span class="weather-icon" aria-hidden="true">☁</span>
+                            <div>
+                                <h2>Weather</h2>
+                                <p>What's the weather?</p>
+                            </div>
+                            <span class="condition-pill">Partly cloudy</span>
+                        </div>
+                        <div class="current-weather">
+                            <div class="temperature">22<span>°C</span></div>
+                            <p class="condition">A little sunshine, a little cloud</p>
+                        </div>
+                        <img class="card-illustration clouds-illustration" src="images/undraw_clouds_bmtk.svg" alt="">
+                        <div class="weather-stats">
+                            <div><span>Pressure</span><strong>800 <small>mb</small></strong></div>
+                            <div><span>Visibility</span><strong>4.3 <small>km</small></strong></div>
+                            <div><span>Humidity</span><strong>87<small>%</small></strong></div>
+                        </div>
+                    </article>
+
+                    <article class="weather-card air-card">
+                        <div class="card-topline">
+                            <span class="weather-icon air-icon" aria-hidden="true">✦</span>
+                            <div>
+                                <h2>Air quality</h2>
+                                <p>Main pollutant: PM 2.5</p>
+                            </div>
+                            <span class="condition-pill air-pill">Good</span>
+                        </div>
+                        <div class="air-reading">
+                            <strong>39</strong>
+                            <span class="aqi-label">AQI</span>
+                        </div>
+                        <p class="air-description">Fresh air for your day outside.</p>
+                        <img class="card-illustration air-illustration" src="images/undraw_sunny-walk_iadv.svg" alt="">
+                        <div class="air-scale" aria-label="Air quality is good">
+                            <span class="scale-marker"></span>
+                            <span>Good</span><span>Moderate</span><span>Unhealthy</span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="forecast-section" aria-labelledby="forecast-title">
+                <div class="forecast-heading">
+                    <div>
+                        <p class="eyebrow">PLAN YOUR DAY</p>
+                        <h2 id="forecast-title">Today's temperature</h2>
+                    </div>
+                    <div class="forecast-controls" aria-label="Forecast options">
+                        <button class="control-button selected" type="button" aria-label="Temperature">°</button>
+                        <button class="control-button" type="button" aria-label="Wind">↗</button>
+                        <button class="control-button" type="button" aria-label="Precipitation">☂</button>
+                    </div>
+                </div>
+                <div class="temperature-forecast">
+                    <svg class="forecast-line" viewBox="0 0 640 116" preserveAspectRatio="none" aria-hidden="true">
+                        <path class="forecast-fill" d="M0 78 C72 97 82 92 128 67 S209 35 256 51 S337 89 384 70 S464 34 512 47 S593 76 640 36 L640 116 L0 116 Z"></path>
+                        <path class="forecast-stroke" d="M0 78 C72 97 82 92 128 67 S209 35 256 51 S337 89 384 70 S464 34 512 47 S593 76 640 36"></path>
+                        <circle cx="128" cy="67" r="5"></circle>
+                        <circle cx="256" cy="51" r="5"></circle>
+                        <circle cx="384" cy="70" r="5"></circle>
+                        <circle cx="512" cy="47" r="5"></circle>
+                    </svg>
+                    <div class="forecast-periods">
+                        <div><span class="forecast-weather" aria-hidden="true">☁</span><strong>20°</strong><span>Morning</span></div>
+                        <div><span class="forecast-weather sunny" aria-hidden="true">☀</span><strong>34°</strong><span>Afternoon</span></div>
+                        <div><span class="forecast-weather" aria-hidden="true">☀</span><strong>28°</strong><span>Evening</span></div>
+                        <div><span class="forecast-weather" aria-hidden="true">☁</span><strong>22°</strong><span>Night</span></div>
+                    </div>
+                </div>
+                <article class="tomorrow-card">
+                    <div class="tomorrow-copy">
+                        <p class="eyebrow">TOMORROW</p>
+                        <h2>Rain or shine,<br>make it a good one.</h2>
+                        <div class="tomorrow-temp">20°<span>C</span></div>
+                        <p class="tomorrow-condition">Light rain expected</p>
+                    </div>
+                    <img src="images/undraw_raining_j24q.svg" alt="Person walking in the rain">
+                </article>
+            </section>
+        </main>
+
+        <aside class="right-panel" aria-label="Weather details">
+            <header class="today-summary">
+                <div>
+                    <p class="eyebrow">TODAY</p>
+                    <h2>Sunny spells</h2>
+                    <p class="place">Harare, Zimbabwe <span aria-hidden="true">⌄</span></p>
+                </div>
+                <strong class="summary-temp">22°<span>C</span></strong>
+            </header>
+
+            <section class="sunrise-card" aria-label="Sunrise and sunset">
+                <div class="sun-graphic">
+                    <span class="sun-dot" aria-hidden="true">☀</span>
+                    <svg viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true">
+                        <path class="sun-arc-fill" d="M16 130 A134 134 0 0 1 284 130 L16 130 Z"></path>
+                        <path class="sun-arc" d="M16 130 A134 134 0 0 1 284 130"></path>
+                        <line x1="16" y1="130" x2="284" y2="130"></line>
+                    </svg>
+                    <span class="sun-point point-left"></span>
+                    <span class="sun-point point-middle"></span>
+                    <span class="sun-point point-right"></span>
+                </div>
+                <div class="sun-times">
+                    <div><strong>Sunrise</strong><span>06:45 am</span></div>
+                    <div><strong>Sunset</strong><span>06:00 pm</span></div>
+                </div>
+            </section>
+
+            <div class="uv-card">
+                <span class="uv-sun" aria-hidden="true">☀</span>
+                <div class="uv-copy"><strong>20 UVI <span>Moderate</span></strong><p>Moderate risk from UV rays</p></div>
+            </div>
+
+            <section class="daily-forecast" aria-labelledby="daily-forecast-title">
+                <div class="daily-heading">
+                    <div>
+                        <p class="eyebrow">COMING UP</p>
+                        <h2 id="daily-forecast-title">Weather prediction</h2>
+                    </div>
+                </div>
+                <div class="day-card">
+                    <img src="images/undraw_clouds_bmtk.svg" alt="">
+                    <div><span>November 11</span><strong>Cloudy</strong></div>
+                    <strong class="day-temp">26° <span>/ 19°</span></strong>
+                </div>
+                <div class="day-card">
+                    <span class="day-sun" aria-hidden="true">☀</span>
+                    <div><span>November 12</span><strong>Bright</strong></div>
+                    <strong class="day-temp">26° <span>/ 20°</span></strong>
+                </div>
+                <div class="day-card">
+                    <span class="day-rain" aria-hidden="true">☂</span>
+                    <div><span>November 13</span><strong>Light rain</strong></div>
+                    <strong class="day-temp">23° <span>/ 17°</span></strong>
+                </div>
+                <button class="next-days" type="button"><span aria-hidden="true">▦</span> Next 5 days <span aria-hidden="true">→</span></button>
+            </section>
+        </aside>
+    </div>
+</body>
+</html>

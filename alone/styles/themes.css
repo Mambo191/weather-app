@@ -1,0 +1,41 @@
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #e8eef8;
+    --muted: #a4b0c1;
+    --line: #2c3a4f;
+    --paper: #101927;
+    --panel-bg: #182538;
+    --sidebar-bg: #121e2e;
+    --surface-muted: #202e40;
+    --control-bg: #263448;
+    --control-selected-bg: #49352a;
+    --control-selected-ink: #ffb267;
+    --surface-card: #1e2b3d;
+    --card-inner-bg: rgba(22, 35, 53, 0.9);
+    --card-inner-highlight: #394a2b;
+    --outline-soft: #2a384b;
+    --text-subtle: #98a6ba;
+    --text-secondary: #b8c5d6;
+    --card-secondary: #bdc9d8;
+    --stat-muted: #c1ccda;
+    --chart-fill: #302a2b;
+    --chart-point: #e8eef8;
+    --tomorrow-bg: #354628;
+    --tomorrow-ink: #e7efd7;
+    --tomorrow-muted: #c1cead;
+    --sun-fill: #453328;
+    --sun-arc: #ffae67;
+    --sun-baseline: #805837;
+    --cloud-icon-bg: #253549;
+    --sun-icon-bg: #403425;
+    --rain-icon-bg: #233447;
+}
+
+:root[data-theme="dark"] .current-card {
+    background: linear-gradient(135deg, #203b43 0%, #1b333c 52%, #253b42 100%);
+}
+
+:root[data-theme="dark"] .search-bar img,
+:root[data-theme="dark"] .notification img {
+    filter: brightness(0) invert(1);
+}
