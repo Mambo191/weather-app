@@ -62,7 +62,67 @@ h1 {
 }
 
 .current-card {
-    background: linear-gradient(135deg, #c9eff0 0%, #b8e4e6 52%, #e8f7f7 100%);
+    --weather-start: #c9eff0;
+    --weather-middle: #b8e4e6;
+    --weather-end: #e8f7f7;
+    --weather-ink: #1d2b45;
+    --weather-muted: #526579;
+    background: linear-gradient(135deg, var(--weather-start), var(--weather-middle) 52%, var(--weather-end));
+}
+
+.current-card[data-condition="clear"] {
+    --weather-start: #fff0ce;
+    --weather-middle: #ffdda9;
+    --weather-end: #f5bb91;
+    --weather-ink: #49351f;
+    --weather-muted: #745a3d;
+}
+
+.current-card[data-condition="rain"] {
+    --weather-start: #dceaf4;
+    --weather-middle: #bfd5e6;
+    --weather-end: #a7c3d9;
+    --weather-ink: #20374d;
+    --weather-muted: #4b657d;
+}
+
+.current-card[data-condition="drizzle"] {
+    --weather-start: #e2e8f7;
+    --weather-middle: #cbd8ef;
+    --weather-end: #b7c8e3;
+    --weather-ink: #303b59;
+    --weather-muted: #586986;
+}
+
+.current-card[data-condition="snow"] {
+    --weather-start: #f3f7fc;
+    --weather-middle: #e2edf8;
+    --weather-end: #ccdeef;
+    --weather-ink: #293d54;
+    --weather-muted: #5b7188;
+}
+
+.current-card[data-condition="atmosphere"] {
+    --weather-start: #eeebf7;
+    --weather-middle: #dcd9ef;
+    --weather-end: #c9d0eb;
+    --weather-ink: #383852;
+    --weather-muted: #626582;
+}
+
+.current-card .card-topline h2,
+.current-card .temperature {
+    color: var(--weather-ink);
+}
+
+.current-card .card-topline p,
+.current-card .condition {
+    color: var(--weather-muted);
+}
+
+.current-card .condition-pill,
+.current-card .weather-icon {
+    color: var(--weather-ink);
 }
 
 .air-card {
@@ -162,12 +222,13 @@ h1 {
     pointer-events: none;
 }
 
-.clouds-illustration {
-    top: 28px;
-    right: -24px;
-    width: 54%;
-    height: 57%;
-    opacity: 0.73;
+.current-card .card-illustration {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.22;
+    mix-blend-mode: multiply;
 }
 
 .air-illustration {

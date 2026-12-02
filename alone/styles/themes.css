@@ -32,7 +32,56 @@
 }
 
 :root[data-theme="dark"] .current-card {
-    background: linear-gradient(135deg, #203b43 0%, #1b333c 52%, #253b42 100%);
+    --weather-start: #203b43;
+    --weather-middle: #1b333c;
+    --weather-end: #253b42;
+    --weather-ink: #e8f4f6;
+    --weather-muted: #bed4d9;
+}
+
+:root[data-theme="dark"] .current-card[data-condition="clear"] {
+    --weather-start: #4c3926;
+    --weather-middle: #65482d;
+    --weather-end: #79513a;
+    --weather-ink: #fff1d7;
+    --weather-muted: #f0d7b4;
+}
+
+:root[data-theme="dark"] .current-card[data-condition="rain"] {
+    --weather-start: #203246;
+    --weather-middle: #29455f;
+    --weather-end: #385b78;
+    --weather-ink: #edf5fc;
+    --weather-muted: #c4d7e8;
+}
+
+:root[data-theme="dark"] .current-card[data-condition="drizzle"] {
+    --weather-start: #29334d;
+    --weather-middle: #354765;
+    --weather-end: #425779;
+    --weather-ink: #f0f2ff;
+    --weather-muted: #cdd5ec;
+}
+
+:root[data-theme="dark"] .current-card[data-condition="snow"] {
+    --weather-start: #293c53;
+    --weather-middle: #394f6b;
+    --weather-end: #486783;
+    --weather-ink: #f2f7ff;
+    --weather-muted: #d1e2f5;
+}
+
+:root[data-theme="dark"] .current-card[data-condition="atmosphere"] {
+    --weather-start: #352e50;
+    --weather-middle: #48416b;
+    --weather-end: #555c83;
+    --weather-ink: #f4efff;
+    --weather-muted: #d7d1ef;
+}
+
+:root[data-theme="dark"] .current-card .card-illustration {
+    opacity: 0.2;
+    mix-blend-mode: normal;
 }
 
 :root[data-theme="dark"] .search-bar img,

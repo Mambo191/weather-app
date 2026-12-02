@@ -6,7 +6,9 @@ from dotenv import load_dotenv
 load_dotenv()
 
 API_KEY = os.getenv("API_KEY")
-api_url = f"https://api.openweathermap.org/data/2.5/weather?appid={API_KEY}&units=metric"
+API_CURR_WEATHER_URL = f"https://api.openweathermap.org/data/2.5/weather?appid={API_KEY}&units=metric"
+API_CURR_AP_URL = f"http://api.openweathermap.org/data/2.5/air_pollution?appid={API_KEY}"
+
 
 app = FastAPI()
 
@@ -26,9 +28,17 @@ def read_root():
 @app.get("/data")
 async def get_data(city_name: str = "Toronto"):
     async with httpx.AsyncClient() as client:
-        response = await client.get(f"{api_url}&q={city_name}")
+        response = await client.get(f"{API_CURR_WEATHER_URL}&q={city_name}", timeout=20)
         if response.status_code == 200:
-            return response.json()
+            curr_weather_data = response.json()
+            lat = curr_weather_data.get("coord").get("lat")
+            lon = curr_weather_data.get("coord").get("lon")
+            response = await client.get(f"{API_CURR_AP_URL}&lat={lat}&lon={lon}")
+            curr_ap_data = response.json()
+            return {
+                "weather": curr_weather_data,
+                "air_pollution": curr_ap_data
+            }
         else:
             return {
                 "context": "error occurred",

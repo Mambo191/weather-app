@@ -41,7 +41,7 @@
                 </div>
 
                 <div class="overview-cards">
-                    <article class="weather-card current-card">
+                    <article class="weather-card current-card" data-condition="clouds">
                         <div class="card-topline">
                             <span class="weather-icon" aria-hidden="true">☁</span>
                             <div>
@@ -54,11 +54,11 @@
                             <div class="temperature">22<span>°C</span></div>
                             <p class="condition">A little sunshine, a little cloud</p>
                         </div>
-                        <img class="card-illustration clouds-illustration" src="images/undraw_clouds_bmtk.svg" alt="">
+                        <img class="card-illustration" src="images/conditions/clouds.svg" alt="">
                         <div class="weather-stats">
-                            <div><span>Pressure</span><strong>800 <small>mb</small></strong></div>
-                            <div><span>Visibility</span><strong>4.3 <small>km</small></strong></div>
-                            <div><span>Humidity</span><strong>87<small>%</small></strong></div>
+                            <div><span>Pressure</span><strong class="pressure">800 <small>mb</small></strong></div>
+                            <div><span>Visibility</span><strong class="visibility">4.3 <small>km</small></strong></div>
+                            <div><span>Humidity</span><strong class="humidity">87<small>%</small></strong></div>
                         </div>
                     </article>
 
@@ -184,5 +184,6 @@
             </section>
         </aside>
     </div>
+    <script type="module" src="scripts/main.js"></script>
 </body>
 </html>
