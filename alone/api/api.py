@@ -1,11 +1,22 @@
 from fastapi import FastAPI
-import httpx
+from fastapi.middleware.cors import CORSMiddleware
+import httpx, os
+from dotenv import load_dotenv
 
+load_dotenv()
 
-api_key = "c366855a807a82c3e9fad9e597a4982e"
-api_url = f"https://api.openweathermap.org/data/2.5/weather?appid={api_key}&units=metric"
+API_KEY = os.getenv("API_KEY")
+api_url = f"https://api.openweathermap.org/data/2.5/weather?appid={API_KEY}&units=metric"
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["GET"],
+    allow_headers=["*"]
+)
 
 
 @app.get("/")
@@ -13,7 +24,7 @@ def read_root():
     return {"message": "Backend active"}
 
 @app.get("/data")
-async def get_data(city_name: str):
+async def get_data(city_name: str = "Toronto"):
     async with httpx.AsyncClient() as client:
         response = await client.get(f"{api_url}&q={city_name}")
         if response.status_code == 200:

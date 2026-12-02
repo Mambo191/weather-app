@@ -1,0 +1,4 @@
+export async function fetchData(cityName) {
+    const response = await fetch(`http://127.0.0.1:8000/data?city_name=${encodeURIComponent(cityName)}`)
+    return await response.json();
+}
