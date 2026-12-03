@@ -129,7 +129,6 @@ searchInput.addEventListener("input", () => {
 searchForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const cityName = searchInput.value.trim();
-    searchInput.value = "";
     if (!cityName) {
         searchInput.setCustomValidity("Enter a city name.");
         searchInput.setAttribute("aria-invalid", "true");

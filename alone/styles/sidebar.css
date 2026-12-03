@@ -48,6 +48,9 @@
 .sun-graphic {
     position: relative;
     height: 142px;
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
 }
 
 .sun-graphic svg {
@@ -65,10 +68,23 @@
 
 .sun-arc {
     fill: none;
-    stroke: var(--sun-arc);
+    stroke: var(--sun-baseline);
     stroke-dasharray: 2 6;
     stroke-linecap: round;
     stroke-width: 2;
+}
+
+.sun-arc-progress {
+    fill: none;
+    stroke: var(--sun-arc);
+    stroke-dasharray: 0 100%;
+    stroke-linecap: round;
+    stroke-width: 3;
+    transition: stroke-dasharray 0.5s ease-in-out;
+}
+
+.sun-arc-clip-rect {
+    transition: width 0.5s ease-in-out;
 }
 
 .sun-graphic line {
@@ -83,13 +99,15 @@
     left: 50%;
     color: #ffae3d;
     font-size: 20px;
-    transform: translateX(-50%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: left 0.5s ease-in-out, top 0.5s ease-in-out;
 }
 
 .sun-point {
     position: absolute;
     z-index: 1;
-    bottom: 6px;
+    bottom: 8px;
     width: 7px;
     height: 7px;
     border-radius: 50%;
@@ -97,7 +115,7 @@
 }
 
 .point-left {
-    left: 10%;
+    left: calc(5.333333% - 3.5px);
 }
 
 .point-middle {
@@ -105,7 +123,7 @@
 }
 
 .point-right {
-    right: 10%;
+    right: calc(5.333333% - 3.5px);
     background: var(--navy);
 }
 
