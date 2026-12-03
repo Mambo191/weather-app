@@ -1,4 +1,5 @@
 @import "./base.css";
+@import "./loading.css";
 @import "./weather-cards.css";
 @import "./forecast.css";
 @import "./sidebar.css";

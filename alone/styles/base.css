@@ -132,6 +132,7 @@ button {
     align-items: center;
     width: 210px;
     height: 40px;
+    margin: 0;
     padding: 0 12px;
     border: 1px solid var(--outline-soft);
     border-radius: 12px;
@@ -156,6 +157,24 @@ button {
     width: 16px;
     height: 16px;
     object-fit: contain;
+}
+
+.search-submit {
+    display: grid;
+    width: 16px;
+    height: 24px;
+    flex: 0 0 16px;
+    padding: 0;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.search-submit:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--orange-dark);
+    outline-offset: 3px;
 }
 
 .notification {

@@ -1,4 +1,4 @@
-import { fetchData } from "./data.js";
+import { fetchData } from "../data.js";
 
 const airQualityCases = {
     1: {
@@ -54,8 +54,8 @@ function updateScale(aqi, label) {
     scale.classList.toggle("is-expanded", isExpanded);
 }
 
-export async function renderAirCard() {
-    const data = await fetchData();
+export async function renderAirCard(cityName) {
+    const data = await fetchData(cityName);
     const airReading = data.air_pollution?.list?.[0];
     const weather = data.weather;
     const aqi = airReading?.main?.aqi;
@@ -86,7 +86,7 @@ export async function renderAirCard() {
     airCard.querySelector(".aqi").textContent = String(aqi);
     airCard.querySelector(".air-description").textContent = airCase.message;
     image.src = new URL(
-        `../images/air_pollution_cases/${encodeURIComponent(airCase.image)}`,
+        `../../images/air_pollution_cases/${encodeURIComponent(airCase.image)}`,
         import.meta.url
     ).href;
     image.alt = `${airCase.label} air quality illustration`;

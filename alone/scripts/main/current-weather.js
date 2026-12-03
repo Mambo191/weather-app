@@ -1,4 +1,4 @@
-import { fetchData  } from "./data.js";
+import { fetchData  } from "../data.js";
 
 const conditionImages = {
     atmosphere: "atmosphere",
@@ -29,8 +29,8 @@ const icons = {
     clouds: "☁️"
 };
 
-export async function renderWeatherCard() {
-    let data = await fetchData("New York");
+export async function renderWeatherCard(cityName) {
+    let data = await fetchData(cityName);
     data = data.weather;
     const condition = data.weather[0].main.toLowerCase();
     const imageName = conditionImages[condition] || "clouds";

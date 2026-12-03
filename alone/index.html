@@ -8,8 +8,16 @@
     <link rel="stylesheet" href="styles/shared.css">
     <script src="theme.js" defer></script>
 </head>
-<body>
-    <div class="dashboard">
+<body data-load-state="loading" aria-busy="true">
+    <div class="page-loader" id="page-loader">
+        <div class="loader-card">
+            <span class="loader-spinner" aria-hidden="true"></span>
+            <h1 id="loader-title">Loading your weather</h1>
+            <p id="loader-message" role="status" aria-live="polite" aria-atomic="true">Fetching current conditions, air quality, and forecasts for New York.</p>
+            <button class="loader-retry" id="loader-retry" type="button" hidden>Try again</button>
+        </div>
+    </div>
+    <div class="dashboard" id="dashboard" aria-hidden="true" aria-busy="true">
         <main class="main-content">
             <header class="topbar">
                 <a class="profile" href="#" aria-label="Weather dashboard home">
@@ -17,11 +25,14 @@
                     <span class="greeting">Hello,<strong>MTavagwisa</strong></span>
                 </a>
                 <div class="topbar-actions">
-                    <label class="search-bar">
-                        <span class="visually-hidden">Search locations</span>
-                        <input type="search" placeholder="Search locations...">
-                        <img src="images/search.png" alt="">
-                    </label>
+                    <form class="search-bar" id="city-search-form" role="search">
+                        <label class="visually-hidden" for="city-search">Search locations</label>
+                        <input id="city-search" name="city" type="search" value="New York" placeholder="Search locations..." required>
+                        <button class="search-submit" type="submit" aria-label="Search city">
+                            <img src="images/search.png" alt="">
+                        </button>
+                    </form>
+                    <span id="search-status" class="visually-hidden" role="status" aria-live="polite"></span>
                     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
                         <span aria-hidden="true">☾</span>
                     </button>
@@ -37,7 +48,7 @@
                         <p class="eyebrow">MONDAY, NOVEMBER 10</p>
                         <h1 id="overview-title">Today's overview</h1>
                     </div>
-                    <span class="location-tag"><span aria-hidden="true">⌖</span> Harare, Zimbabwe</span>
+                    <span class="location-tag"><span aria-hidden="true">⌖</span> <span class="location-name">New York</span></span>
                 </div>
 
                 <div class="overview-cards">
@@ -148,7 +159,7 @@
                 <div>
                     <p class="eyebrow">TODAY</p>
                     <h2>Sunny spells</h2>
-                    <p class="place">Harare, Zimbabwe <span aria-hidden="true">⌄</span></p>
+                    <p class="place"><span class="place-name">New York</span><span aria-hidden="true">⌄</span></p>
                 </div>
                 <strong class="summary-temp">22°<span>C</span></strong>
             </header>
@@ -202,6 +213,6 @@
             </section>
         </aside>
     </div>
-    <script type="module" src="scripts/main.js"></script>
+    <script type="module" src="scripts/run.js"></script>
 </body>
 </html>

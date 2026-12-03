@@ -1,4 +1,4 @@
-import { fetchForecastData } from "./data.js";
+import { fetchForecastData } from "../data.js";
 
 const CONDITION_IMAGES = {
     atmosphere: "atmosphere",
@@ -83,7 +83,7 @@ async function extractTomorrowForecast(cityName) {
     return forecast;
 }
 
-export async function renderTmForecast(cityName = "New York") {
+export async function renderTmForecast(cityName) {
     const card = document.querySelector(".tomorrow-card");
     const heading = card?.querySelector(".condition-note");
     const temperature = card?.querySelector(".tomorrow-temp");
@@ -96,21 +96,15 @@ export async function renderTmForecast(cityName = "New York") {
         throw new Error("Tomorrow forecast elements are missing from the page.");
     }
 
-    try {
-        const forecast = await extractTomorrowForecast(cityName);
-        const overview = generateTomorrowOverview(forecast);
-        const imageName = CONDITION_IMAGES[overview.main.toLowerCase()] ?? "clouds";
+    const forecast = await extractTomorrowForecast(cityName);
+    const overview = generateTomorrowOverview(forecast);
+    const imageName = CONDITION_IMAGES[overview.main.toLowerCase()] ?? "clouds";
 
-        heading.textContent = overview.condition.charAt(0).toUpperCase() + overview.condition.slice(1);
-        high.textContent = `${Math.round(overview.maxTemp)}°`;
-        low.textContent = `Low ${Math.round(overview.minTemp)}°C`;
-        note.textContent = overview.note;
-        card.dataset.condition = imageName;
-        image.src = new URL(`../images/conditions/${imageName}.svg`, import.meta.url).href;
-        image.alt = "";
-    } catch (error) {
-        heading.textContent = "Forecast unavailable";
-        note.textContent = "Tomorrow's weather could not be loaded.";
-        console.error("Unable to load tomorrow's forecast:", error);
-    }
+    heading.textContent = overview.condition.charAt(0).toUpperCase() + overview.condition.slice(1);
+    high.textContent = `${Math.round(overview.maxTemp)}°`;
+    low.textContent = `Low ${Math.round(overview.minTemp)}°C`;
+    note.textContent = overview.note;
+    card.dataset.condition = imageName;
+    image.src = new URL(`../../images/conditions/${imageName}.svg`, import.meta.url).href;
+    image.alt = "";
 }

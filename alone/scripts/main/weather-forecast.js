@@ -1,4 +1,4 @@
-import { fetchData, fetchForecastData } from "./data.js";
+import { fetchData, fetchForecastData } from "../data.js";
 
 const METRICS = {
     temperature: {
@@ -28,6 +28,8 @@ const CHART_LEFT = 12;
 const CHART_RIGHT = 628;
 const CHART_TOP = 18;
 const CHART_BOTTOM = 96;
+let forecastRefreshInterval;
+let forecastControlsController;
 
 function getLocalDate(timestamp, timezoneOffset) {
     const date = new Date((timestamp + timezoneOffset) * 1000);
@@ -153,7 +155,7 @@ function renderPeriods(periods, entries, metric, timezoneOffset, todayKey, tomor
     });
 }
 
-export async function renderForecast(cityName = "New York") {
+export async function renderForecast(cityName) {
     const section = document.querySelector(".forecast-section");
     const chart = section?.querySelector(".temperature-forecast");
     const periods = section?.querySelector(".forecast-periods");
@@ -166,61 +168,59 @@ export async function renderForecast(cityName = "New York") {
         throw new Error("Forecast elements are missing from the page.");
     }
 
+    window.clearInterval(forecastRefreshInterval);
+    forecastControlsController?.abort();
     status.hidden = false;
     status.textContent = "Loading forecast...";
 
-    try {
-        const [currentData, forecastData] = await Promise.all([
-            fetchData(cityName),
-            fetchForecastData(cityName)
-        ]);
-        const weather = currentData?.weather;
-        const forecastEntries = forecastData?.list;
-        const timezoneOffset = forecastData?.city?.timezone;
-        if (currentData?.context || forecastData?.error || !weather?.main || !weather?.wind
-            || !Array.isArray(forecastEntries) || !Number.isFinite(timezoneOffset)) {
-            throw new Error("The weather service returned incomplete forecast data.");
-        }
-
-        const chartStartTime = Math.floor(Date.now() / 1000);
-        const todayKey = getLocalDate(chartStartTime, timezoneOffset);
-        const tomorrowKey = getLocalDate(chartStartTime + 86400, timezoneOffset);
-        const upcomingEntries = forecastEntries.filter((entry) => entry.dt >= chartStartTime);
-
-        const updateForecast = (metricName) => {
-            const metric = METRICS[metricName];
-            const currentTime = Math.floor(Date.now() / 1000);
-            const currentValue = metric.readCurrent(weather);
-            const chartPoints = getChartPoints(currentValue, forecastEntries, metric, chartStartTime);
-
-            title.textContent = metric.title;
-            chart.querySelector("#forecast-chart-title").textContent = metric.chartTitle;
-            localTime.textContent = `Local time ${formatLocalTime(currentTime, timezoneOffset)}`;
-            section.dataset.metric = metricName;
-            const elapsedHours = Math.min(Math.max((currentTime - chartStartTime) / 3600, 0), 24);
-            drawChart(chart, chartPoints, elapsedHours);
-            renderPeriods(periods, upcomingEntries, metric, timezoneOffset, todayKey, tomorrowKey);
-        };
-
-        controls.forEach((button) => {
-            button.addEventListener("click", () => {
-                controls.forEach((control) => {
-                    const selected = control === button;
-                    control.classList.toggle("selected", selected);
-                    control.setAttribute("aria-pressed", String(selected));
-                });
-                updateForecast(button.dataset.metric);
-            });
-        });
-
-        updateForecast("temperature");
-        status.hidden = true;
-        window.setInterval(() => {
-            const selectedMetric = section.dataset.metric || "temperature";
-            updateForecast(selectedMetric);
-        }, 60_000);
-    } catch (error) {
-        status.textContent = "Forecast data is unavailable. Please try again later.";
-        console.error("Unable to load forecast data:", error);
+    const [currentData, forecastData] = await Promise.all([
+        fetchData(cityName),
+        fetchForecastData(cityName)
+    ]);
+    const weather = currentData?.weather;
+    const forecastEntries = forecastData?.list;
+    const timezoneOffset = forecastData?.city?.timezone;
+    if (currentData?.context || forecastData?.error || !weather?.main || !weather?.wind
+        || !Array.isArray(forecastEntries) || !Number.isFinite(timezoneOffset)) {
+        throw new Error("The weather service returned incomplete forecast data.");
     }
+
+    const chartStartTime = Math.floor(Date.now() / 1000);
+    const todayKey = getLocalDate(chartStartTime, timezoneOffset);
+    const tomorrowKey = getLocalDate(chartStartTime + 86400, timezoneOffset);
+    const upcomingEntries = forecastEntries.filter((entry) => entry.dt >= chartStartTime);
+
+    const updateForecast = (metricName) => {
+        const metric = METRICS[metricName];
+        const currentTime = Math.floor(Date.now() / 1000);
+        const currentValue = metric.readCurrent(weather);
+        const chartPoints = getChartPoints(currentValue, forecastEntries, metric, chartStartTime);
+
+        title.textContent = metric.title;
+        chart.querySelector("#forecast-chart-title").textContent = metric.chartTitle;
+        localTime.textContent = `Local time ${formatLocalTime(currentTime, timezoneOffset)}`;
+        section.dataset.metric = metricName;
+        const elapsedHours = Math.min(Math.max((currentTime - chartStartTime) / 3600, 0), 24);
+        drawChart(chart, chartPoints, elapsedHours);
+        renderPeriods(periods, upcomingEntries, metric, timezoneOffset, todayKey, tomorrowKey);
+    };
+
+    forecastControlsController = new AbortController();
+    controls.forEach((button) => {
+        button.addEventListener("click", () => {
+            controls.forEach((control) => {
+                const selected = control === button;
+                control.classList.toggle("selected", selected);
+                control.setAttribute("aria-pressed", String(selected));
+            });
+            updateForecast(button.dataset.metric);
+        });
+    });
+
+    updateForecast("temperature");
+    status.hidden = true;
+    forecastRefreshInterval = window.setInterval(() => {
+        const selectedMetric = section.dataset.metric || "temperature";
+        updateForecast(selectedMetric);
+    }, 60_000);
 }
