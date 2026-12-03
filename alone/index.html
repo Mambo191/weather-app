@@ -27,10 +27,11 @@
                 <div class="topbar-actions">
                     <form class="search-bar" id="city-search-form" role="search">
                         <label class="visually-hidden" for="city-search">Search locations</label>
-                        <input id="city-search" name="city" type="search" value="New York" placeholder="Search locations..." required>
+                        <input id="city-search" name="city" type="search" value="New York" placeholder="Search locations..." aria-describedby="city-search-validation" required>
                         <button class="search-submit" type="submit" aria-label="Search city">
                             <img src="images/search.png" alt="">
                         </button>
+                        <span class="search-validation" id="city-search-validation" role="status" aria-live="polite" hidden></span>
                     </form>
                     <span id="search-status" class="visually-hidden" role="status" aria-live="polite"></span>
                     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">

@@ -1,0 +1,50 @@
+.dashboard.is-refreshing .today-summary h2,
+.dashboard.is-refreshing .place-name,
+.dashboard.is-refreshing .summary-temp,
+.dashboard.is-refreshing .current-card .temperature,
+.dashboard.is-refreshing .current-card .weather-icon,
+.dashboard.is-refreshing .current-card .card-illustration,
+.dashboard.is-refreshing .current-card .condition-pill,
+.dashboard.is-refreshing .current-card .condition,
+.dashboard.is-refreshing .current-card .pressure,
+.dashboard.is-refreshing .current-card .visibility,
+.dashboard.is-refreshing .current-card .humidity,
+.dashboard.is-refreshing .air-card .condition-pill,
+.dashboard.is-refreshing .air-card .main-pollutant,
+.dashboard.is-refreshing .air-card .wind-speed,
+.dashboard.is-refreshing .air-card .wind-direction,
+.dashboard.is-refreshing .air-card .wind-arrow,
+.dashboard.is-refreshing .air-card .card-illustration,
+.dashboard.is-refreshing .air-card .aqi,
+.dashboard.is-refreshing .air-card .air-description,
+.dashboard.is-refreshing .air-card .scale-marker-value,
+.dashboard.is-refreshing .air-card .scale-marker,
+.dashboard.is-refreshing .forecast-section #forecast-title,
+.dashboard.is-refreshing .forecast-section .forecast-local-time,
+.dashboard.is-refreshing .forecast-section .forecast-periods,
+.dashboard.is-refreshing .forecast-line .forecast-fill,
+.dashboard.is-refreshing .forecast-line .forecast-stroke,
+.dashboard.is-refreshing .forecast-line .forecast-current-dot,
+.dashboard.is-refreshing .tomorrow-card .condition-note,
+.dashboard.is-refreshing .tomorrow-card .tomorrow-high-value,
+.dashboard.is-refreshing .tomorrow-card .tomorrow-low,
+.dashboard.is-refreshing .tomorrow-card .tomorrow-condition,
+.dashboard.is-refreshing .tomorrow-card img {
+    animation: weather-data-refresh 420ms ease-out both;
+}
+
+@keyframes weather-data-refresh {
+    from {
+        opacity: 0.78;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard.is-refreshing * {
+        animation: none !important;
+    }
+}

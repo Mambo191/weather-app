@@ -27,6 +27,7 @@ const airQualityCases = {
         image: "Green Pollution_ Factory Air Pollution Flat Vector Background.svg"
     }
 };
+const boundScaleMarkers = new WeakSet();
 
 function getWindDirection(degrees) {
     const directions = [
@@ -93,10 +94,13 @@ export async function renderAirCard(cityName) {
     windArrow.style.transform = `rotate(${weather.wind.deg}deg)`;
     updateScale(aqi, airCase.label);
 
-    marker.addEventListener("click", () => {
-        const isExpanded = marker.getAttribute("aria-expanded") !== "true";
-        marker.setAttribute("aria-expanded", String(isExpanded));
-        airCard.querySelector(".scale-tooltip").setAttribute("aria-hidden", String(!isExpanded));
-        airCard.querySelector(".air-scale").classList.toggle("is-expanded", isExpanded);
-    });
+    if (!boundScaleMarkers.has(marker)) {
+        marker.addEventListener("click", () => {
+            const isExpanded = marker.getAttribute("aria-expanded") !== "true";
+            marker.setAttribute("aria-expanded", String(isExpanded));
+            airCard.querySelector(".scale-tooltip").setAttribute("aria-hidden", String(!isExpanded));
+            airCard.querySelector(".air-scale").classList.toggle("is-expanded", isExpanded);
+        });
+        boundScaleMarkers.add(marker);
+    }
 }
