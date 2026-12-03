@@ -223,35 +223,33 @@
     background: var(--surface-card);
 }
 
-.day-card > img,
-.day-card > .day-sun,
-.day-card > .day-rain {
+.day-card > .day-icon {
     display: grid;
     width: 31px;
     height: 31px;
     flex: 0 0 auto;
     place-items: center;
-    object-fit: contain;
-}
-
-.day-card > img {
     padding: 4px;
     border-radius: 50%;
     background: var(--cloud-icon-bg);
-}
-
-.day-card > .day-sun {
-    border-radius: 50%;
-    background: var(--sun-icon-bg);
-    color: #ff9a35;
     font-size: 20px;
 }
 
-.day-card > .day-rain {
-    border-radius: 50%;
+.day-card > .day-icon[data-condition="clear"] {
+    background: var(--sun-icon-bg);
+    color: #ff9a35;
+}
+
+.day-card > .day-icon[data-condition="rain"],
+.day-card > .day-icon[data-condition="drizzle"],
+.day-card > .day-icon[data-condition="snow"] {
     background: var(--rain-icon-bg);
     color: #73a7cb;
-    font-size: 17px;
+}
+
+.day-card > .day-icon[data-condition="atmosphere"] {
+    background: var(--cloud-icon-bg);
+    color: var(--muted);
 }
 
 .day-card > div {
@@ -275,9 +273,13 @@
     white-space: nowrap;
 }
 
-.day-temp span {
+.day-temp .day-low {
     color: var(--text-subtle);
     font-weight: 500;
+}
+
+.day-card[hidden] {
+    display: none;
 }
 
 .next-days {

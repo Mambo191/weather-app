@@ -29,7 +29,11 @@
 .dashboard.is-refreshing .tomorrow-card .tomorrow-high-value,
 .dashboard.is-refreshing .tomorrow-card .tomorrow-low,
 .dashboard.is-refreshing .tomorrow-card .tomorrow-condition,
-.dashboard.is-refreshing .tomorrow-card img {
+.dashboard.is-refreshing .tomorrow-card img,
+.dashboard.is-refreshing .daily-forecast .day-icon,
+.dashboard.is-refreshing .daily-forecast .day-date,
+.dashboard.is-refreshing .daily-forecast .day-condition,
+.dashboard.is-refreshing .daily-forecast .day-temp {
     animation: weather-data-refresh 420ms ease-out both;
 }
 

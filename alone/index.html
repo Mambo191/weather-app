@@ -191,7 +191,10 @@
 
             <div class="uv-card">
                 <span class="uv-sun" aria-hidden="true">☀</span>
-                <div class="uv-copy"><strong>20 UVI <span>Moderate</span></strong><p>Moderate risk from UV rays</p></div>
+                <div class="uv-copy">
+                    <strong><span id="uvNumber">--</span> UVI <span id="uvRisk">Loading...</span></strong>
+                    <p id="uvAdvice">Fetching UV data...(I don't got money to pay for a sub😅)</p>
+                </div>
             </div>
 
             <section class="daily-forecast" aria-labelledby="daily-forecast-title">
@@ -202,21 +205,20 @@
                     </div>
                 </div>
                 <div class="day-card">
-                    <img src="images/undraw_clouds_bmtk.svg" alt="">
-                    <div><span>November 11</span><strong>Cloudy</strong></div>
-                    <strong class="day-temp">26° <span>/ 19°</span></strong>
+                    <span class="day-icon" aria-hidden="true"></span>
+                    <div><span class="day-date">Loading...</span><strong class="day-condition">Loading...</strong></div>
+                    <strong class="day-temp"><span class="day-high">--°</span> <span class="day-low">/ --°</span></strong>
                 </div>
                 <div class="day-card">
-                    <span class="day-sun" aria-hidden="true">☀</span>
-                    <div><span>November 12</span><strong>Bright</strong></div>
-                    <strong class="day-temp">26° <span>/ 20°</span></strong>
+                    <span class="day-icon" aria-hidden="true"></span>
+                    <div><span class="day-date">Loading...</span><strong class="day-condition">Loading...</strong></div>
+                    <strong class="day-temp"><span class="day-high">--°</span> <span class="day-low">/ --°</span></strong>
                 </div>
                 <div class="day-card">
-                    <span class="day-rain" aria-hidden="true">☂</span>
-                    <div><span>November 13</span><strong>Light rain</strong></div>
-                    <strong class="day-temp">23° <span>/ 17°</span></strong>
+                    <span class="day-icon" aria-hidden="true"></span>
+                    <div><span class="day-date">Loading...</span><strong class="day-condition">Loading...</strong></div>
+                    <strong class="day-temp"><span class="day-high">--°</span> <span class="day-low">/ --°</span></strong>
                 </div>
-                <button class="next-days" type="button"><span aria-hidden="true">▦</span> Next 5 days <span aria-hidden="true">→</span></button>
             </section>
         </aside>
     </div>

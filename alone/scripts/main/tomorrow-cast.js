@@ -1,23 +1,5 @@
 import { fetchForecastData } from "../data.js";
-
-const CONDITION_IMAGES = {
-    atmosphere: "atmosphere",
-    ash: "atmosphere",
-    clear: "clear",
-    clouds: "clouds",
-    drizzle: "drizzle",
-    dust: "atmosphere",
-    fog: "atmosphere",
-    haze: "atmosphere",
-    mist: "atmosphere",
-    rain: "rain",
-    sand: "atmosphere",
-    smoke: "atmosphere",
-    snow: "snow",
-    squall: "rain",
-    thunderstorm: "rain",
-    tornado: "rain"
-};
+import { getConditionImageName } from "../weather-condition.js";
 
 function getLocalDateKey(timestamp, timezoneOffset) {
     const date = new Date((timestamp + timezoneOffset) * 1000);
@@ -98,7 +80,7 @@ export async function renderTmForecast(cityName) {
 
     const forecast = await extractTomorrowForecast(cityName);
     const overview = generateTomorrowOverview(forecast);
-    const imageName = CONDITION_IMAGES[overview.main.toLowerCase()] ?? "clouds";
+    const imageName = getConditionImageName(overview.main);
 
     heading.textContent = overview.condition.charAt(0).toUpperCase() + overview.condition.slice(1);
     high.textContent = `${Math.round(overview.maxTemp)}°`;
