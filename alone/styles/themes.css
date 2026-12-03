@@ -84,6 +84,81 @@
     mix-blend-mode: normal;
 }
 
+:root[data-theme="dark"] .air-card {
+    --air-start: #203d3b;
+    --air-middle: #28504c;
+    --air-end: #35645b;
+    --air-ink: #e6f4ee;
+    --air-muted: #c1d9cd;
+    --air-pill-bg: #213f37;
+    --air-pill-ink: #abefca;
+    --air-marker: #2b9767;
+}
+
+:root[data-theme="dark"] .air-card[data-aqi-level="2"] {
+    --air-start: #283f3a;
+    --air-middle: #34574e;
+    --air-end: #426d5d;
+    --air-ink: #edf5e9;
+    --air-muted: #d1dfc8;
+}
+
+:root[data-theme="dark"] .air-card[data-aqi-level="3"] {
+    --air-start: #493c27;
+    --air-middle: #62502e;
+    --air-end: #78613a;
+    --air-ink: #fff1d2;
+    --air-muted: #eddaad;
+    --air-pill-bg: #59451f;
+    --air-pill-ink: #ffe09a;
+    --air-marker: #d9972f;
+}
+
+:root[data-theme="dark"] .air-card[data-aqi-level="4"] {
+    --air-start: #4a302c;
+    --air-middle: #65403a;
+    --air-end: #7c5046;
+    --air-ink: #ffece4;
+    --air-muted: #edc9ba;
+    --air-pill-bg: #61352e;
+    --air-pill-ink: #ffb6a2;
+    --air-marker: #e46e50;
+}
+
+:root[data-theme="dark"] .air-card[data-aqi-level="5"] {
+    --air-start: #452c38;
+    --air-middle: #603747;
+    --air-end: #784453;
+    --air-ink: #ffedf1;
+    --air-muted: #edc8d1;
+    --air-pill-bg: #592c3b;
+    --air-pill-ink: #ffb6c6;
+    --air-marker: #e34f70;
+}
+
+:root[data-theme="dark"] .air-card .card-illustration {
+    opacity: 0.2;
+    mix-blend-mode: normal;
+}
+
+:root[data-theme="dark"] .air-card .air-scale {
+    background: rgba(15, 25, 38, 0.88);
+}
+
+:root[data-theme="dark"] .air-card .air-scale-segment {
+    color: #e4ecf6;
+}
+
+:root[data-theme="dark"] .air-card .wind-details {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(15, 25, 38, 0.52);
+}
+
+:root[data-theme="dark"] .air-card .wind-arrow,
+:root[data-theme="dark"] .air-card .wind-direction {
+    background: rgba(15, 25, 38, 0.76);
+}
+
 :root[data-theme="dark"] .search-bar img,
 :root[data-theme="dark"] .notification img {
     filter: brightness(0) invert(1);

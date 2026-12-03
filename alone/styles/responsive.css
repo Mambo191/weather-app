@@ -156,9 +156,13 @@
     }
 
     .air-description {
-        max-width: 105px;
-        margin-bottom: 28px;
+        max-width: 100%;
+        margin-bottom: 10px;
         font-size: 9px;
+    }
+
+    .wind-details {
+        margin-bottom: 9px;
     }
 
     .air-scale {
@@ -166,6 +170,10 @@
         padding-right: 7px;
         padding-left: 7px;
         font-size: 7px;
+    }
+
+    .air-scale-segment {
+        font-size: 6px;
     }
 
     .forecast-section {

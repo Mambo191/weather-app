@@ -126,8 +126,54 @@ h1 {
 }
 
 .air-card {
-    background: linear-gradient(135deg, #4ba9d5, #89c9e8);
-    color: var(--white);
+    --air-start: #d3f0e9;
+    --air-middle: #a9ddd0;
+    --air-end: #82cabb;
+    --air-ink: #173c3b;
+    --air-muted: #385e5a;
+    --air-pill-bg: #ffffff;
+    --air-pill-ink: #247658;
+    --air-marker: #23885c;
+    background: linear-gradient(135deg, var(--air-start), var(--air-middle) 52%, var(--air-end));
+    color: var(--air-ink);
+}
+
+.air-card[data-aqi-level="2"] {
+    --air-start: #d9f0e8;
+    --air-middle: #b6e0d1;
+    --air-end: #93cbbd;
+    --air-ink: #21433e;
+    --air-muted: #49675f;
+}
+
+.air-card[data-aqi-level="3"] {
+    --air-start: #fff0cf;
+    --air-middle: #f5d69c;
+    --air-end: #e9bd7d;
+    --air-ink: #4a351b;
+    --air-muted: #6b512f;
+    --air-pill-ink: #775316;
+    --air-marker: #c17a18;
+}
+
+.air-card[data-aqi-level="4"] {
+    --air-start: #f9ded0;
+    --air-middle: #edb9a2;
+    --air-end: #df9d8c;
+    --air-ink: #4b2929;
+    --air-muted: #714441;
+    --air-pill-ink: #a53d2d;
+    --air-marker: #c34937;
+}
+
+.air-card[data-aqi-level="5"] {
+    --air-start: #f1d8dc;
+    --air-middle: #dbaeb6;
+    --air-end: #c98592;
+    --air-ink: #472632;
+    --air-muted: #704451;
+    --air-pill-ink: #8d293d;
+    --air-marker: #a83249;
 }
 
 .card-topline {
@@ -165,9 +211,16 @@ h1 {
     font-size: 10px;
 }
 
-.air-card .card-topline h2,
+.air-card .card-topline h2 {
+    color: var(--air-ink);
+}
+
 .air-card .card-topline p {
-    color: var(--white);
+    color: var(--air-muted);
+}
+
+.air-card .air-reading {
+    color: var(--air-ink);
 }
 
 .condition-pill {
@@ -182,8 +235,8 @@ h1 {
 }
 
 .air-pill {
-    background: rgba(255, 255, 255, 0.9);
-    color: #359268;
+    background: var(--air-pill-bg);
+    color: var(--air-pill-ink);
 }
 
 .current-weather {
@@ -308,45 +361,177 @@ h1 {
 
 .air-description {
     z-index: 1;
-    max-width: 145px;
-    margin: 2px 0 34px;
-    color: rgba(255, 255, 255, 0.9);
+    max-width: 235px;
+    margin: 2px 0 10px;
+    color: var(--air-muted);
     font-size: 10px;
+}
+
+.wind-details {
+    z-index: 1;
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 6px 10px 6px 7px;
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.wind-arrow {
+    display: grid;
+    width: 26px;
+    height: 26px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--air-ink);
+    font-size: 18px;
+    font-weight: 700;
+    transition: transform 200ms ease;
+}
+
+.wind-copy {
+    display: grid;
+    gap: 2px;
+}
+
+.wind-label {
+    color: var(--air-muted);
+    font-size: 8px;
+}
+
+.wind-copy strong {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--air-ink);
+    font-size: 10px;
+}
+
+.wind-direction {
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--air-ink);
+    font-size: 8px;
+}
+
+.air-card .card-illustration {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.2;
+    mix-blend-mode: multiply;
 }
 
 .air-scale {
     position: relative;
     z-index: 1;
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: end;
     margin-top: auto;
-    padding: 13px 10px 9px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.95);
-    color: #627087;
+    padding: 17px 4px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.76);
+    color: #3b4c5a;
     font-size: 8px;
 }
 
 .air-scale::before {
     position: absolute;
-    right: 11px;
-    bottom: 5px;
-    left: 11px;
-    height: 3px;
+    top: 9px;
+    right: 8px;
+    left: 8px;
+    height: 4px;
     border-radius: 3px;
-    background: linear-gradient(90deg, #72c9a1 0 38%, #e9d76c 38% 69%, #ef9376 69%);
+    background: linear-gradient(90deg, #42aa79 0 20%, #8ebd55 20% 40%, #e4b943 40% 60%, #e88750 60% 80%, #ca5360 80%);
     content: "";
 }
 
 .scale-marker {
     position: absolute;
-    top: 4px;
-    left: 13%;
-    width: 8px;
-    height: 8px;
+    top: 1px;
+    left: 10%;
+    display: grid;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    place-items: center;
     border: 2px solid #fff;
     border-radius: 50%;
-    background: #58b88a;
-    box-shadow: 0 0 0 1px #58b88a;
+    background: var(--air-marker);
+    color: #fff;
+    box-shadow: 0 1px 5px rgba(27, 44, 54, 0.3);
+    cursor: pointer;
+    transform: translateX(-50%);
+    transition: left 240ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.scale-marker:hover,
+.scale-marker:focus-visible,
+.air-scale.is-expanded .scale-marker {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.78), 0 2px 8px rgba(27, 44, 54, 0.32);
+    transform: translateX(-50%) scale(1.08);
+}
+
+.scale-marker:focus-visible {
+    outline: 2px solid var(--air-ink);
+    outline-offset: 3px;
+}
+
+.scale-marker-value {
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.air-scale-segment {
+    overflow: hidden;
+    color: #3b4c5a;
+    font-size: 7px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.scale-tooltip {
+    position: absolute;
+    z-index: 2;
+    bottom: calc(100% + 4px);
+    left: 10%;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #203047;
+    color: #fff;
+    font-size: 9px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 3px);
+    transition: opacity 140ms ease, transform 140ms ease, left 240ms ease;
+    white-space: nowrap;
+}
+
+.scale-tooltip::after {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    border: 5px solid transparent;
+    border-top-color: #203047;
+    content: "";
+    transform: translateX(-50%);
+}
+
+.scale-marker:hover ~ .scale-tooltip,
+.scale-marker:focus-visible ~ .scale-tooltip,
+.air-scale.is-expanded .scale-tooltip {
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 

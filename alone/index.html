@@ -62,24 +62,38 @@
                         </div>
                     </article>
 
-                    <article class="weather-card air-card">
+                    <article class="weather-card air-card" data-aqi-level="1">
                         <div class="card-topline">
                             <span class="weather-icon air-icon" aria-hidden="true">✦</span>
                             <div>
                                 <h2>Air quality</h2>
-                                <p>Main pollutant: PM 2.5</p>
+                                <p>Main pollutant: <span class="main-pollutant">PM 2.5</span></p>
                             </div>
                             <span class="condition-pill air-pill">Good</span>
                         </div>
                         <div class="air-reading">
-                            <strong>39</strong>
+                            <strong class="aqi">39</strong>
                             <span class="aqi-label">AQI</span>
                         </div>
                         <p class="air-description">Fresh air for your day outside.</p>
-                        <img class="card-illustration air-illustration" src="images/undraw_sunny-walk_iadv.svg" alt="">
-                        <div class="air-scale" aria-label="Air quality is good">
-                            <span class="scale-marker"></span>
-                            <span>Good</span><span>Moderate</span><span>Unhealthy</span>
+                        <div class="wind-details">
+                            <span class="wind-arrow" aria-hidden="true">↑</span>
+                            <span class="wind-copy">
+                                <span class="wind-label">Wind</span>
+                                <strong><span class="wind-speed">12 km/h</span><span class="wind-direction">NW</span></strong>
+                            </span>
+                        </div>
+                        <img class="card-illustration" src="images/air_pollution_cases/low.svg" alt="">
+                        <div class="air-scale" role="group" aria-label="Air quality index from 1 to 5">
+                            <span class="air-scale-segment">Good</span>
+                            <span class="air-scale-segment">Fair</span>
+                            <span class="air-scale-segment">Moderate</span>
+                            <span class="air-scale-segment">Poor</span>
+                            <span class="air-scale-segment">Very poor</span>
+                            <button class="scale-marker" type="button" aria-label="Current air quality index" aria-expanded="false" aria-controls="aqi-tooltip">
+                                <span class="scale-marker-value">1</span>
+                            </button>
+                            <span class="scale-tooltip" id="aqi-tooltip" aria-hidden="true">AQI 1 - Good</span>
                         </div>
                     </article>
                 </div>

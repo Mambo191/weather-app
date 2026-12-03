@@ -8,7 +8,7 @@ load_dotenv()
 API_KEY = os.getenv("API_KEY")
 API_CURR_WEATHER_URL = f"https://api.openweathermap.org/data/2.5/weather?appid={API_KEY}&units=metric"
 API_CURR_AP_URL = f"http://api.openweathermap.org/data/2.5/air_pollution?appid={API_KEY}"
-
+API_WEATHER_FOR_URL = f"https://api.openweathermap.org/data/2.5/forecast?units=metric&appid={API_KEY}"
 
 app = FastAPI()
 
@@ -42,5 +42,17 @@ async def get_data(city_name: str = "Toronto"):
         else:
             return {
                 "context": "error occurred",
+                "info": response.json()
+            }
+
+@app.get("/forecast-data")
+async def get_data(city_name: str = "Toronto"):
+    async with httpx.AsyncClient() as client:
+        response = await client.get(f"{API_WEATHER_FOR_URL}&q={city_name}")
+        if response.status_code == 200:
+            return response.json()
+        else:
+            return {
+                "error": "Something has occured",
                 "info": response.json()
             }
