@@ -1,6 +1,6 @@
 import { renderSide } from "./right-panel.js";
 import { renderMain } from "./main.js";
-import { validateCity } from "./data.js";
+import { CityNotFoundError, init } from "./data.js";
 
 const DEFAULT_CITY = "New York";
 const REFRESH_RATE = 30 * 60 * 1000;
@@ -21,10 +21,11 @@ if (!searchForm || !searchInput || !searchStatus || !searchValidation || !dashbo
 let activeCity = searchInput.value.trim() || DEFAULT_CITY;
 let cityValidationAttempt = 0;
 
-async function updateCityData(cityName) {
+async function updateCityData(cityName, initializedData) {
+    const cityData = initializedData ?? await init(cityName);
     const results = await Promise.allSettled([
-        renderSide(cityName),
-        renderMain(cityName)
+        renderSide(cityData),
+        renderMain(cityData)
     ]);
     const failedLoad = results.find((result) => result.status === "rejected");
     if (failedLoad) {
@@ -32,7 +33,7 @@ async function updateCityData(cityName) {
     }
 }
 
-async function loadCity(cityName) {
+async function loadCity(cityName, initializedData) {
     activeCity = cityName;
     document.body.dataset.loadState = "loading";
     document.body.setAttribute("aria-busy", "true");
@@ -43,7 +44,7 @@ async function loadCity(cityName) {
     retryButton.hidden = true;
     searchStatus.textContent = `Loading weather for ${cityName}.`;
     try {
-        await updateCityData(cityName);
+        await updateCityData(cityName, initializedData);
         document.body.dataset.loadState = "ready";
         document.body.setAttribute("aria-busy", "false");
         dashboard.setAttribute("aria-hidden", "false");
@@ -91,10 +92,10 @@ let cityLoadQueue = Promise.resolve();
 let pendingCityLoads = 0;
 let refreshQueued = false;
 
-function queueCityLoad(cityName) {
+function queueCityLoad(cityName, initializedData) {
     pendingCityLoads += 1;
     cityLoadQueue = cityLoadQueue
-        .then(() => loadCity(cityName))
+        .then(() => loadCity(cityName, initializedData))
         .finally(() => {
             pendingCityLoads -= 1;
         });
@@ -150,31 +151,29 @@ searchForm.addEventListener("submit", async (event) => {
     searchStatus.textContent = `Checking whether ${cityName} is a valid location.`;
 
     try {
-        const isValidCity = await validateCity(cityName);
+        const initializedData = await init(cityName);
         if (attempt !== cityValidationAttempt || searchInput.value.trim() !== cityName) {
-            return;
-        }
-        if (!isValidCity) {
-            searchValidation.dataset.state = "error";
-            searchValidation.textContent = `"${cityName}" wasn't found. Check the spelling and try again.`;
-            searchStatus.textContent = `${cityName} was not found.`;
-            searchInput.setAttribute("aria-invalid", "true");
-            searchInput.focus();
             return;
         }
 
         searchValidation.hidden = true;
         searchInput.removeAttribute("aria-invalid");
-        queueCityLoad(cityName);
+        queueCityLoad(cityName, initializedData);
     } catch (error) {
         if (attempt !== cityValidationAttempt) {
             return;
         }
         searchValidation.dataset.state = "error";
-        searchValidation.textContent = `Couldn't verify "${cityName}". Check your connection and try again.`;
+        if (error instanceof CityNotFoundError) {
+            searchValidation.textContent = `"${cityName}" wasn't found. Check the spelling and try again.`;
+            searchStatus.textContent = `${cityName} was not found.`;
+            searchInput.setAttribute("aria-invalid", "true");
+        } else {
+            searchValidation.textContent = `Couldn't verify "${cityName}". Check your connection and try again.`;
+            searchStatus.textContent = `Could not verify ${cityName}.`;
+            console.error(`Unable to validate city ${cityName}:`, error);
+        }
         searchInput.focus();
-        searchStatus.textContent = `Could not verify ${cityName}.`;
-        console.error(`Unable to validate city ${cityName}:`, error);
     }
 });
 

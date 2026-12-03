@@ -1,5 +1,3 @@
-import { fetchData, fetchForecastData } from "../data.js";
-
 const weatherSummaryMap = {
     Clear: "sunny spells",
     Clouds: "mostly cloudy skies",
@@ -45,8 +43,7 @@ function getTodayOverview(dayForecast) {
     };
 }
 
-async function getCurrentOverview(cityName) {
-    const data = await fetchData(cityName);
+function getCurrentOverview(data) {
     const weather = data?.weather;
     const main = weather?.weather?.[0]?.main;
     if (data?.context || !main || !Number.isFinite(weather?.main?.temp)) {
@@ -59,8 +56,7 @@ async function getCurrentOverview(cityName) {
     };
 }
 
-async function getTodayOverviewForCity(cityName) {
-    const data = await fetchForecastData(cityName);
+function getTodayOverviewForCity(data, currentData) {
     if (data?.error || !Array.isArray(data?.list) || !Number.isFinite(data?.city?.timezone)) {
         throw new Error("The weather service returned incomplete forecast data.");
     }
@@ -73,11 +69,11 @@ async function getTodayOverviewForCity(cityName) {
 
     return dayForecast.length > 0
         ? getTodayOverview(dayForecast)
-        : getCurrentOverview(cityName);
+        : getCurrentOverview(currentData);
 }
 
-export async function renderTopSumarry(cityName) {
-    const overview = await getTodayOverviewForCity(cityName);
+export async function renderTopSumarry(cityData) {
+    const overview = getTodayOverviewForCity(cityData.forecast, cityData.current);
     const temperature = document.querySelector(".summary-temp");
     const condition = document.querySelector(".today-summary div h2");
     const place = document.querySelector(".place-name");
@@ -90,5 +86,5 @@ export async function renderTopSumarry(cityName) {
     unit.textContent = "C";
     temperature.replaceChildren(document.createTextNode(`${Math.round(overview.temp)}°`), unit);
     condition.textContent = weatherSummaryMap[overview.main] ?? "variable conditions";
-    place.textContent = cityName;
+    place.textContent = cityData.cityName;
 }

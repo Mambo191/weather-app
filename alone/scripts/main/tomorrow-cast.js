@@ -1,4 +1,3 @@
-import { fetchForecastData } from "../data.js";
 import { getConditionImageName } from "../weather-condition.js";
 
 function getLocalDateKey(timestamp, timezoneOffset) {
@@ -49,8 +48,7 @@ function generateTomorrowOverview(forecast) {
     };
 }
 
-async function extractTomorrowForecast(cityName) {
-    const data = await fetchForecastData(cityName);
+function extractTomorrowForecast(data) {
     if (data?.error || !Array.isArray(data?.list) || !Number.isFinite(data?.city?.timezone)) {
         throw new Error("The weather service returned incomplete forecast data.");
     }
@@ -65,7 +63,7 @@ async function extractTomorrowForecast(cityName) {
     return forecast;
 }
 
-export async function renderTmForecast(cityName) {
+export async function renderTmForecast(cityData) {
     const card = document.querySelector(".tomorrow-card");
     const heading = card?.querySelector(".condition-note");
     const temperature = card?.querySelector(".tomorrow-temp");
@@ -78,7 +76,7 @@ export async function renderTmForecast(cityName) {
         throw new Error("Tomorrow forecast elements are missing from the page.");
     }
 
-    const forecast = await extractTomorrowForecast(cityName);
+    const forecast = extractTomorrowForecast(cityData.forecast);
     const overview = generateTomorrowOverview(forecast);
     const imageName = getConditionImageName(overview.main);
 

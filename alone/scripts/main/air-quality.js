@@ -1,5 +1,3 @@
-import { fetchData } from "../data.js";
-
 const airQualityCases = {
     1: {
         label: "Good",
@@ -55,8 +53,8 @@ function updateScale(aqi, label) {
     scale.classList.toggle("is-expanded", isExpanded);
 }
 
-export async function renderAirCard(cityName) {
-    const data = await fetchData(cityName);
+export async function renderAirCard(cityData) {
+    const data = cityData.current;
     const airReading = data.air_pollution?.list?.[0];
     const weather = data.weather;
     const aqi = airReading?.main?.aqi;

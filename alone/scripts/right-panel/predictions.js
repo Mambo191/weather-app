@@ -1,4 +1,3 @@
-import { fetchForecastData } from "../data.js";
 import { getConditionIcon, getConditionImageName } from "../weather-condition.js";
 
 function getLocalDateKey(timestamp, timezoneOffset) {
@@ -70,7 +69,7 @@ function forecastInfo(data, dayLimit) {
         });
 }
 
-export async function renderWeatherPrediction(cityName) {
+export async function renderWeatherPrediction(cityData) {
     const container = document.querySelector(".daily-forecast");
     const cards = container ? [...container.querySelectorAll(".day-card")] : [];
 
@@ -78,7 +77,7 @@ export async function renderWeatherPrediction(cityName) {
         throw new Error("Daily forecast elements are missing from the page.");
     }
 
-    const data = await fetchForecastData(cityName);
+    const data = cityData.forecast;
     const forecasts = forecastInfo(data, cards.length);
     if (forecasts.length === 0) {
         throw new Error("No upcoming daily forecasts were returned.");

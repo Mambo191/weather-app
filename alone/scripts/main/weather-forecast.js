@@ -1,5 +1,3 @@
-import { fetchData, fetchForecastData } from "../data.js";
-
 const METRICS = {
     temperature: {
         title: "Next 24 hours: temperature",
@@ -155,7 +153,7 @@ function renderPeriods(periods, entries, metric, timezoneOffset, todayKey, tomor
     });
 }
 
-export async function renderForecast(cityName) {
+export async function renderForecast(cityData) {
     const section = document.querySelector(".forecast-section");
     const chart = section?.querySelector(".temperature-forecast");
     const periods = section?.querySelector(".forecast-periods");
@@ -173,10 +171,8 @@ export async function renderForecast(cityName) {
     status.hidden = false;
     status.textContent = "Loading forecast...";
 
-    const [currentData, forecastData] = await Promise.all([
-        fetchData(cityName),
-        fetchForecastData(cityName)
-    ]);
+    const currentData = cityData.current;
+    const forecastData = cityData.forecast;
     const weather = currentData?.weather;
     const forecastEntries = forecastData?.list;
     const timezoneOffset = forecastData?.city?.timezone;

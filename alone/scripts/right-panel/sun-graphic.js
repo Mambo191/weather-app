@@ -1,5 +1,3 @@
-import { fetchData } from "../data.js";
-
 const REFRESH_RATE = 10 * 60 * 1000;
 let sunriseTimestamp;
 let sunsetTimestamp;
@@ -54,16 +52,16 @@ function updateSunPosition() {
 
 window.addEventListener("resize", updateSunPosition);
 
-export async function renderSunGraphic(cityName) {
-    const data = await fetchData(cityName);
-    const TIMEZONE = data.weather.timezone;
+export async function renderSunGraphic(cityData) {
+    const weather = cityData.current.weather;
+    const TIMEZONE = weather.timezone;
     const FLIP_NOTATION = 12 * 60 * 60;
     const TIME_ADJUST = FLIP_NOTATION - TIMEZONE;
-    sunriseTimestamp = data.weather.sys.sunrise * 1000;
-    sunsetTimestamp = data.weather.sys.sunset * 1000;
+    sunriseTimestamp = weather.sys.sunrise * 1000;
+    sunsetTimestamp = weather.sys.sunset * 1000;
     const sunTime = {
-        sunrise: new Date((data.weather.sys.sunrise + TIME_ADJUST) * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        sunset: new Date((data.weather.sys.sunset +  TIME_ADJUST) * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        sunrise: new Date((weather.sys.sunrise + TIME_ADJUST) * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        sunset: new Date((weather.sys.sunset +  TIME_ADJUST) * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
 
     document.querySelector(".sunrise-time").textContent = sunTime.sunrise;

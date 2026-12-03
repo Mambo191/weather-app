@@ -1,9 +1,7 @@
-import { fetchData  } from "../data.js";
 import { getConditionIcon, getConditionImageName } from "../weather-condition.js";
 
-export async function renderWeatherCard(cityName) {
-    let data = await fetchData(cityName);
-    data = data.weather;
+export async function renderWeatherCard(cityData) {
+    const data = cityData.current.weather;
     const condition = data.weather[0].main.toLowerCase();
     const imageName = getConditionImageName(condition);
     document.querySelector(".current-card").dataset.condition = imageName;
