@@ -153,34 +153,6 @@ function renderPeriods(periods, entries, metric, timezoneOffset, todayKey, tomor
     });
 }
 
-function renderTomorrowCard(card, entries, timezoneOffset, tomorrowKey) {
-    const tomorrowEntries = entries.filter((entry) => getLocalDate(entry.dt, timezoneOffset) === tomorrowKey);
-    if (tomorrowEntries.length === 0) {
-        card.hidden = true;
-        return;
-    }
-
-    const maxTemp = Math.max(...tomorrowEntries.map((entry) => entry.main.temp_max));
-    const minTemp = Math.min(...tomorrowEntries.map((entry) => entry.main.temp_min));
-    const conditions = new Map();
-    tomorrowEntries.forEach((entry) => {
-        const description = entry.weather?.[0]?.description ?? "Variable conditions";
-        conditions.set(description, (conditions.get(description) ?? 0) + 1);
-    });
-    const mostCommonCondition = [...conditions.entries()].sort((first, second) => second[1] - first[1])[0][0];
-    const dayLabel = card.querySelector(".tomorrow-copy .eyebrow");
-    const temperature = card.querySelector(".tomorrow-temp");
-    const condition = card.querySelector(".tomorrow-condition");
-
-    dayLabel.textContent = "TOMORROW";
-    temperature.replaceChildren(
-        document.createTextNode(`${Math.round(maxTemp)}° / ${Math.round(minTemp)}°`),
-        Object.assign(document.createElement("span"), { textContent: "C" })
-    );
-    condition.textContent = mostCommonCondition;
-    card.hidden = false;
-}
-
 export async function renderForecast(cityName = "New York") {
     const section = document.querySelector(".forecast-section");
     const chart = section?.querySelector(".temperature-forecast");
@@ -188,16 +160,14 @@ export async function renderForecast(cityName = "New York") {
     const status = section?.querySelector(".forecast-status");
     const title = section?.querySelector("#forecast-title");
     const localTime = section?.querySelector(".forecast-local-time");
-    const tomorrowCard = section?.querySelector(".tomorrow-card");
     const controls = section?.querySelectorAll(".control-button[data-metric]");
 
-    if (!section || !chart || !periods || !status || !title || !localTime || !tomorrowCard || !controls?.length) {
+    if (!section || !chart || !periods || !status || !title || !localTime || !controls?.length) {
         throw new Error("Forecast elements are missing from the page.");
     }
 
     status.hidden = false;
     status.textContent = "Loading forecast...";
-    tomorrowCard.hidden = true;
 
     try {
         const [currentData, forecastData] = await Promise.all([
@@ -216,7 +186,6 @@ export async function renderForecast(cityName = "New York") {
         const todayKey = getLocalDate(chartStartTime, timezoneOffset);
         const tomorrowKey = getLocalDate(chartStartTime + 86400, timezoneOffset);
         const upcomingEntries = forecastEntries.filter((entry) => entry.dt >= chartStartTime);
-        renderTomorrowCard(tomorrowCard, forecastEntries, timezoneOffset, tomorrowKey);
 
         const updateForecast = (metricName) => {
             const metric = METRICS[metricName];

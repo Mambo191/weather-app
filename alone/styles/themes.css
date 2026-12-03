@@ -171,6 +171,47 @@
     --forecast-control-bg: #20364c;
 }
 
+:root[data-theme="dark"] .tomorrow-card {
+    --tomorrow-bg: #24384b;
+    --tomorrow-ink: #edf5ff;
+    --tomorrow-muted: #c2d2e2;
+    --tomorrow-image-opacity: 0.22;
+}
+
+:root[data-theme="dark"] .tomorrow-card[data-condition="clear"] {
+    --tomorrow-bg: #4c3926;
+    --tomorrow-ink: #fff1d7;
+    --tomorrow-muted: #f0d7b4;
+}
+
+:root[data-theme="dark"] .tomorrow-card[data-condition="rain"] {
+    --tomorrow-bg: #203246;
+    --tomorrow-ink: #edf5fc;
+    --tomorrow-muted: #c4d7e8;
+}
+
+:root[data-theme="dark"] .tomorrow-card[data-condition="drizzle"] {
+    --tomorrow-bg: #29334d;
+    --tomorrow-ink: #f0f2ff;
+    --tomorrow-muted: #cdd5ec;
+}
+
+:root[data-theme="dark"] .tomorrow-card[data-condition="snow"] {
+    --tomorrow-bg: #293c53;
+    --tomorrow-ink: #f2f7ff;
+    --tomorrow-muted: #d1e2f5;
+}
+
+:root[data-theme="dark"] .tomorrow-card[data-condition="atmosphere"] {
+    --tomorrow-bg: #352e50;
+    --tomorrow-ink: #f4efff;
+    --tomorrow-muted: #d7d1ef;
+}
+
+:root[data-theme="dark"] .tomorrow-card img {
+    mix-blend-mode: normal;
+}
+
 :root[data-theme="dark"] .search-bar img,
 :root[data-theme="dark"] .notification img {
     filter: brightness(0) invert(1);

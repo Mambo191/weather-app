@@ -157,10 +157,6 @@
     color: #ffb13b;
 }
 
-.forecast-section .tomorrow-card[hidden] {
-    display: none;
-}
-
 .forecast-periods strong {
     font-size: 12px;
     white-space: nowrap;
@@ -173,6 +169,10 @@
 }
 
 .tomorrow-card {
+    --tomorrow-bg: #e6f0f7;
+    --tomorrow-ink: #243b50;
+    --tomorrow-muted: #506d84;
+    --tomorrow-image-opacity: 0.2;
     position: relative;
     display: flex;
     min-height: 210px;
@@ -181,12 +181,45 @@
     padding: 20px 16px;
     border-radius: 18px;
     background: var(--tomorrow-bg);
+    color: var(--tomorrow-ink);
+    isolation: isolate;
+}
+
+.tomorrow-card[data-condition="clear"] {
+    --tomorrow-bg: #fff0d6;
+    --tomorrow-ink: #573a1c;
+    --tomorrow-muted: #77572f;
+    --tomorrow-image-opacity: 0.18;
+}
+
+.tomorrow-card[data-condition="rain"] {
+    --tomorrow-bg: #dceaf5;
+    --tomorrow-ink: #20374d;
+    --tomorrow-muted: #4b657d;
+}
+
+.tomorrow-card[data-condition="drizzle"] {
+    --tomorrow-bg: #e2e8f7;
+    --tomorrow-ink: #303b59;
+    --tomorrow-muted: #586986;
+}
+
+.tomorrow-card[data-condition="snow"] {
+    --tomorrow-bg: #eef5fb;
+    --tomorrow-ink: #293d54;
+    --tomorrow-muted: #5b7188;
+}
+
+.tomorrow-card[data-condition="atmosphere"] {
+    --tomorrow-bg: #ebeaf5;
+    --tomorrow-ink: #383852;
+    --tomorrow-muted: #626582;
 }
 
 .tomorrow-copy {
     position: relative;
     z-index: 1;
-    max-width: 65%;
+    max-width: 76%;
 }
 
 .tomorrow-card .eyebrow {
@@ -201,13 +234,46 @@
 }
 
 .tomorrow-temp {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    color: var(--tomorrow-ink);
     font-size: 30px;
     font-weight: 700;
     letter-spacing: -1px;
 }
 
-.tomorrow-temp span {
+.tomorrow-temp .tomorrow-high {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 1px;
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    vertical-align: baseline;
+}
+
+.tomorrow-temp .tomorrow-high-value {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    vertical-align: baseline;
+}
+
+.tomorrow-temp .tomorrow-unit {
+    margin: 0;
+    color: var(--tomorrow-muted);
+    font-size: 10px;
+    font-weight: 600;
+    vertical-align: baseline;
+}
+
+.tomorrow-temp .tomorrow-low {
+    margin: 0;
+    color: var(--tomorrow-muted);
     font-size: 11px;
+    font-weight: 600;
+    vertical-align: baseline;
 }
 
 .tomorrow-condition {
@@ -218,11 +284,14 @@
 
 .tomorrow-card img {
     position: absolute;
-    right: -20px;
-    bottom: -34px;
-    width: 62%;
-    height: 75%;
-    object-fit: contain;
-    object-position: bottom right;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: var(--tomorrow-image-opacity);
+    mix-blend-mode: multiply;
+    pointer-events: none;
 }
 
