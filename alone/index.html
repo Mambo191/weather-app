@@ -103,28 +103,26 @@
                 <div class="forecast-heading">
                     <div>
                         <p class="eyebrow">PLAN YOUR DAY</p>
-                        <h2 id="forecast-title">Today's temperature</h2>
+                        <h2 id="forecast-title">Next 24 hours: temperature</h2>
+                        <p class="forecast-status" role="status" aria-live="polite">Loading forecast...</p>
                     </div>
-                    <div class="forecast-controls" aria-label="Forecast options">
-                        <button class="control-button selected" type="button" aria-label="Temperature">°</button>
-                        <button class="control-button" type="button" aria-label="Wind">↗</button>
-                        <button class="control-button" type="button" aria-label="Precipitation">☂</button>
+                    <div class="forecast-heading-actions">
+                        <span class="forecast-local-time">Local time</span>
+                        <div class="forecast-controls" role="group" aria-label="Forecast metric">
+                            <button class="control-button selected" type="button" data-metric="temperature" aria-label="Show temperature forecast" aria-pressed="true">°</button>
+                            <button class="control-button" type="button" data-metric="wind" aria-label="Show wind speed forecast" aria-pressed="false">↗</button>
+                            <button class="control-button" type="button" data-metric="precipitation" aria-label="Show precipitation forecast" aria-pressed="false">☂</button>
+                        </div>
                     </div>
                 </div>
-                <div class="temperature-forecast">
-                    <svg class="forecast-line" viewBox="0 0 640 116" preserveAspectRatio="none" aria-hidden="true">
-                        <path class="forecast-fill" d="M0 78 C72 97 82 92 128 67 S209 35 256 51 S337 89 384 70 S464 34 512 47 S593 76 640 36 L640 116 L0 116 Z"></path>
-                        <path class="forecast-stroke" d="M0 78 C72 97 82 92 128 67 S209 35 256 51 S337 89 384 70 S464 34 512 47 S593 76 640 36"></path>
-                        <circle cx="128" cy="67" r="5"></circle>
-                        <circle cx="256" cy="51" r="5"></circle>
-                        <circle cx="384" cy="70" r="5"></circle>
-                        <circle cx="512" cy="47" r="5"></circle>
+                <div class="temperature-forecast" data-metric="temperature">
+                    <svg class="forecast-line" viewBox="0 0 640 116" preserveAspectRatio="none" role="img" aria-labelledby="forecast-chart-title">
+                        <title id="forecast-chart-title">Temperature forecast for the next 24 hours</title>
+                        <path class="forecast-fill"></path>
+                        <path class="forecast-stroke"></path>
+                        <circle class="forecast-current-dot" cx="0" cy="0" r="8" aria-hidden="true"></circle>
                     </svg>
                     <div class="forecast-periods">
-                        <div><span class="forecast-weather" aria-hidden="true">☁</span><strong>20°</strong><span>Morning</span></div>
-                        <div><span class="forecast-weather sunny" aria-hidden="true">☀</span><strong>34°</strong><span>Afternoon</span></div>
-                        <div><span class="forecast-weather" aria-hidden="true">☀</span><strong>28°</strong><span>Evening</span></div>
-                        <div><span class="forecast-weather" aria-hidden="true">☁</span><strong>22°</strong><span>Night</span></div>
                     </div>
                 </div>
                 <article class="tomorrow-card">

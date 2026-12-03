@@ -185,6 +185,14 @@
         font-size: 17px;
     }
 
+    .forecast-heading-actions {
+        gap: 6px;
+    }
+
+    .forecast-local-time {
+        font-size: 9px;
+    }
+
     .right-panel {
         padding: 24px 20px 28px;
         border-top: 1px solid var(--line);
@@ -241,6 +249,12 @@
     }
 
     .forecast-controls {
+        gap: 4px;
+    }
+
+    .forecast-heading-actions {
+        flex-direction: column-reverse;
+        align-items: flex-end;
         gap: 4px;
     }
 

@@ -159,6 +159,18 @@
     background: rgba(15, 25, 38, 0.76);
 }
 
+:root[data-theme="dark"] .forecast-section {
+    --forecast-control-bg: #49352a;
+}
+
+:root[data-theme="dark"] .forecast-section[data-metric="wind"] {
+    --forecast-control-bg: #203d3b;
+}
+
+:root[data-theme="dark"] .forecast-section[data-metric="precipitation"] {
+    --forecast-control-bg: #20364c;
+}
+
 :root[data-theme="dark"] .search-bar img,
 :root[data-theme="dark"] .notification img {
     filter: brightness(0) invert(1);
